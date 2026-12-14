@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUICK BITE | Food Delivery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf3;
+    color: #292929;
+}
+
+header {
+    background: #ff5722;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    min-height: 420px;
+    padding: 80px 7%;
+    background: linear-gradient(120deg, #fff0d9, #ffcf9f);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #d84315;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 320px;
+    max-width: 100%;
+    border-radius: 25px;
+    object-fit: cover;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff5722;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #d84315;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #d84315;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.09);
+    text-align: center;
+    padding-bottom: 22px;
+    transition: transform 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 15px 0 8px;
+}
+
+.price {
+    color: #ff5722;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.food-card button {
+    margin-top: 10px;
+}
+
+.about {
+    background: #fff0df;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+}
+
+.order-section {
+    background: white;
+}
+
+.order-container {
+    max-width: 650px;
+    margin: auto;
+    background: #fffaf3;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.order-container h3 {
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: #ff5722;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.total {
+    font-size: 23px;
+    font-weight: bold;
+    text-align: right;
+    margin: 25px 0;
+    color: #d84315;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 2px solid #ff5722;
+    border-color: #ff5722;
+}
+
+.invalid {
+    border: 2px solid red !important;
+}
+
+form button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.form-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    display: none;
+    line-height: 1.5;
+}
+
+.success {
+    display: block;
+    background: #dff5df;
+    color: #176b25;
+}
+
+.error {
+    display: block;
+    background: #ffe0e0;
+    color: #b00020;
+}
+
+footer {
+    background: #292929;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 14px;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero img {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">🍔 QUICK BITE</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#order">Order</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Hungry? We've Got You!</h1>
+
+        <p>
+            Welcome to QUICK BITE! Enjoy delicious,
+            freshly prepared meals delivered to your
+            doorstep. Good food, great taste, fast service!
+        </p>
+
+        <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+
+    <img
+        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+        alt="Delicious burger"
+    >
+
+</div>
+
+<!-- MENU SECTION -->
+<section id="menu">
+
+    <h2 class="section-title">Our Delicious Menu 🍕</h2>
+
+    <div class="menu">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+            <h3>Classic Burger</h3>
+            <p>Fresh and tasty beef burger.</p>
+            <p class="price">₦6,500</p>
+            <button class="btn" onclick="addToCart('burger')">
+                Add to Order
+            </button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo- pizza-1548369937-47519962c11a?w=600" alt="Pizza" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600'">
+            <h3>Cheese Pizza</h3>
+            <p>Hot and cheesy delicious pizza.</p>
+            <p class="price">₦9,000</p>
+            <button class="btn" onclick="addToCart('pizza')">
+                Add to Order
+            </button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Salad">
+            <h3>Fresh Salad</h3>
+            <p>Healthy and refreshing vegetable salad.</p>
+            <p class="price">₦5,000</p>
+            <button class="btn" onclick="addToCart('salad')">
+                Add to Order
+            </button>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600" alt="Sandwich">
+            <h3>Chicken Sandwich</h3>
+            <p>Delicious sandwich made fresh.</p>
+            <p class="price">₦4,500</p>
+            <button class="btn" onclick="addToCart('sandwich')">
+                Add to Order
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <h2 class="section-title">About QUICK BITE</h2>
+
+    <p>
+        QUICK BITE is a food delivery brand created to make
+        enjoying delicious meals easier and more convenient.
+        We believe everyone deserves tasty food, excellent
+        service and a wonderful eating experience.
+        Order your favourite meals and enjoy every bite!
+    </p>
+
+</section>
+
+<!-- ORDER SECTION -->
+<section class="order-section" id="order">
+
+    <h2 class="section-title">Place Your Order 🛒</h2>
+
+    <div class="order-container">
+
+        <h3>Your Shopping Cart</h3>
+
+        <div id="cart-items">
+            <p>Your cart is empty. Add something delicious!</p>
+        </div>
+
+        <div class="total">
+            Total: <span id="total">₦0</span>
+        </div>
+
+        <h3>Customer Information</h3>
+
+        <form id="orderForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number">
+
+            <label for="address">Delivery Address</label>
+            <textarea id="address" rows="3" placeholder="Enter your delivery address"></textarea>
+
+            <button type="submit" class="btn">
+                Place My Order
+            </button>
+
+            <div id="formMessage" class="form-message"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🍔 QUICK BITE</h2>
+
+    <p>Good Food. Fast Delivery. Happy Customers.</p>
+
+    <p>Contact: quickbite@example.com</p>
+
+    <p>
+        &copy; <span id="year"></span> QUICK BITE.
+        All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+
+// FOOD PRICES
+const prices = {
+    burger: 6500,
+    pizza: 9000,
+    salad: 5000,
+    sandwich: 4500
+};
+
+// SHOPPING CART
+let cart = {
+    burger: 0,
+    pizza: 0,
+    salad: 0,
+    sandwich: 0
+};
+
+// FORMAT MONEY
+function formatMoney(amount) {
+    return "₦" + amount.toLocaleString("en-NG");
+}
+
+// ADD FOOD TO CART
+function addToCart(item) {
+    cart[item]++;
+    updateCart();
+
+    document.getElementById("order").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// CHANGE QUANTITY
+function changeQuantity(item, amount) {
+    cart[item] = Math.max(0, cart[item] + amount);
+    updateCart();
+}
+
+// UPDATE CART
+function updateCart() {
+
+    const cartItems = document.getElementById("cart-items");
+
+    let total = 0;
+    let html = "";
+    let itemCount = 0;
+
+    for (let item in cart) {
+
+        if (cart[item] > 0) {
+
+            let subtotal = cart[item] * prices[item];
+
+            total += subtotal;
+            itemCount += cart[item];
+
+            html += `
+                <div class="cart-item">
+
+                    <strong>
+                        ${item.charAt(0).toUpperCase() + item.slice(1)}
+                    </strong>
+
+                    <div class="quantity-controls">
+
+                        <button type="button"
+                            onclick="changeQuantity('${item}', -1)">−</button>
+
+                        <span>${cart[item]}</span>
+
+                        <button type="button"
+                            onclick="changeQuantity('${item}', 1)">+</button>
+
+                    </div>
+
+                    <strong>${formatMoney(subtotal)}</strong>
+
+                </div>
+            `;
+        }
+    }
+
+    if (itemCount === 0) {
+        cartItems.innerHTML =
+            "<p>Your cart is empty. Add something delicious!</p>";
+    } else {
+        cartItems.innerHTML = html;
+    }
+
+    document.getElementById("total").textContent =
+        formatMoney(total);
+}
+
+// FORM VALIDATION
+document.getElementById("orderForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name");
+        const phone = document.getElementById("phone");
+        const address = document.getElementById("address");
+        const message = document.getElementById("formMessage");
+
+        message.className = "form-message";
+        message.style.display = "none";
+
+        [name, phone, address].forEach(field => {
+            field.classList.remove("invalid");
+        });
+
+        let valid = true;
+
+        if (name.value.trim() === "") {
+            name.classList.add("invalid");
+            valid = false;
+        }
+
+        const phoneDigits = phone.value.replace(/\D/g, "");
+
+        if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+            phone.classList.add("invalid");
+            valid = false;
+        }
+
+        if (address.value.trim() === "") {
+            address.classList.add("invalid");
+            valid = false;
+        }
+
+        let total = 0;
+        let orderDetails = [];
+
+        for (let item in cart) {
+
+            if (cart[item] > 0) {
+
+                total += cart[item] * prices[item];
+
+                orderDetails.push(
+                    cart[item] + " x " + item
+                );
+            }
+        }
+
+        if (orderDetails.length === 0) {
+            message.textContent =
+                "Please add at least one food item to your cart.";
+
+            message.className = "form-message error";
+            message.style.display = "block";
+            return;
+        }
+
+        if (!valid) {
+            message.textContent =
+                "Please enter your name, a valid phone number and delivery address.";
+
+            message.className = "form-message error";
+            message.style.display = "block";
+            return;
+        }
+
+        // DEMO ORDER CONFIRMATION
+        message.innerHTML =
+            "<strong>Thank you, " +
+            name.value.trim() +
+            "!</strong><br><br>" +
+            "Your demo order has been prepared.<br>" +
+            "Items: " + orderDetails.join(", ") +
+            "<br>Total: " + formatMoney(total) +
+            "<br><br>This is a demonstration only. No real order has been sent.";
+
+        message.className = "form-message success";
+        message.style.display = "block";
+
+        // CLEAR CART
+        cart = {
+            burger: 0,
+            pizza: 0,
+            salad: 0,
+            sandwich: 0
+        };
+
+        updateCart();
+
+    }
+);
+
+// CLEAR INPUT ERRORS
+["name", "phone", "address"].forEach(id => {
+
+    document.getElementById(id).addEventListener("input", function() {
+        this.classList.remove("invalid");
+    });
+
+});
+
+// CURRENT YEAR
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
